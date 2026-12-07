@@ -1,0 +1,5 @@
+# ponytail: Pages strips .html with a 307; Search Console needs the exact file URL to answer 200
+/googlee219feaba5c43863.html /googlee219feaba5c43863 200
+# Booking page removed; old links go straight to WhatsApp
+/book-a-visit/* https://wa.me/919746350225?text=Hi%2C%20I%20would%20like%20to%20book%20an%20appointment. 301
+/book-a-visit https://wa.me/919746350225?text=Hi%2C%20I%20would%20like%20to%20book%20an%20appointment. 301

@@ -189,6 +189,49 @@ import Layout from '../layouts/Layout.astro';
 				</div>
 					</div>
 				</div>
+		<div class="elementor-element elementor-element-7ebb5e2f e-flex e-con-boxed e-con e-parent jj-eas" data-id="7ebb5e2f" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+					<div class="e-con-inner">
+		<div class="elementor-element elementor-element-56040ba0 e-con-full e-flex e-con e-child" data-id="56040ba0" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-7f140bdb elementor-widget elementor-widget-heading" data-id="7f140bdb" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h2 class="elementor-heading-title elementor-size-default">Active Member of the European Aligner Society</h2>				</div>
+				</div>
+				<div class="elementor-element elementor-element-29e822bc elementor-widget__width-initial elementor-widget-tablet__width-inherit elementor-widget elementor-widget-text-editor" data-id="29e822bc" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p>Dr. Jayanth Jayarajan is an active member of the European Aligner Society (EAS), an international society dedicated to clear aligner orthodontics.</p><p>His membership reflects his commitment to staying up to date with the latest in clear aligner treatment, so patients at Dr. Jay Jay's get modern, well-planned care.</p>								</div>
+				</div>
+				</div>
+		<div class="elementor-element elementor-element-389b5586 e-con-full e-flex e-con e-child" data-id="389b5586" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-1d4db3b7 elementor-widget elementor-widget-image" data-id="1d4db3b7" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+															<a href="/wp-content/uploads/2026/12/european-aligner-society-certificate-2250x1591.webp" class="jj-eas__open" data-elementor-open-lightbox="no" aria-label="View the European Aligner Society certificate"><img loading="lazy" decoding="async" width="1200" height="849" src="/wp-content/uploads/2026/12/european-aligner-society-certificate.webp" class="jj-eas__cert" alt="European Aligner Society membership certificate of Dr. Jayanth Jayarajan" srcset="/wp-content/uploads/2026/12/european-aligner-society-certificate.webp 1200w, /wp-content/uploads/2026/12/european-aligner-society-certificate-700x495.webp 700w" sizes="(max-width: 767px) 100vw, 600px" /></a>															</div>
+				</div>
+				</div>
+					</div>
+				</div>
+		<dialog class="jj-cert-dialog" id="jj-eas-dialog" aria-labelledby="jj-eas-dialog-title">
+			<div class="jj-cert-dialog__head">
+				<p class="jj-cert-dialog__title" id="jj-eas-dialog-title">European Aligner Society – Certificate of Membership</p>
+				<button type="button" class="jj-cert-dialog__x" data-close aria-label="Close">&times;</button>
+			</div>
+			<img src="/wp-content/uploads/2026/12/european-aligner-society-certificate-2250x1591.webp" width="2250" height="1591" alt="European Aligner Society membership certificate of Dr. Jayanth Jayarajan" loading="lazy" />
+			<div class="jj-cert-dialog__actions">
+				<a class="jj-cert-dialog__btn jj-cert-dialog__btn--primary" href="/wp-content/uploads/2026/12/european-aligner-society-certificate.pdf" download="Dr-Jayanth-Jayarajan-European-Aligner-Society-Certificate.pdf">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1zM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2z"/></svg>
+					Download certificate (PDF)
+				</a>
+				<button type="button" class="jj-cert-dialog__btn" data-close>Close</button>
+			</div>
+		</dialog>
+		<script is:inline>
+			// Certificate preview: the link still opens the image without JS; with JS it opens the dialog instead.
+			(function () {
+				var d = document.getElementById('jj-eas-dialog');
+				if (!d || !d.showModal) return;
+				document.querySelector('.jj-eas__open').addEventListener('click', function (e) { e.preventDefault(); d.showModal(); });
+				d.addEventListener('click', function (e) { if (e.target === d || e.target.hasAttribute('data-close')) d.close(); });
+			})();
+		</script>
 		<div class="elementor-element elementor-element-68e0c20 e-flex e-con-boxed e-con e-parent" data-id="68e0c20" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
 					<div class="e-con-inner">
 				<div class="elementor-element elementor-element-6703e147 elementor-widget elementor-widget-heading" data-id="6703e147" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
@@ -646,6 +689,24 @@ import Layout from '../layouts/Layout.astro';
 	.jj-book .jj-book__btn--call:hover, .jj-book .jj-book__btn--call:focus { background: var(--e-global-color-e921e1e); color: var(--e-global-color-secondary); }
 	.jj-book .jj-book__btn--wa { background: #25d366; color: #fff; }
 	.jj-book .jj-book__btn--wa:hover, .jj-book .jj-book__btn--wa:focus { background: #1da851; color: #fff; }
+	/* EAS certificate: a copy of the Invisalign section (same Elementor styles), mirrored with the certificate on the left */
+	.elementor-478 .jj-eas .elementor-widget-image img.jj-eas__cert { width: 100%; max-width: 600px; height: auto; border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 74, 94, .15); border: 1px solid #e3eef1; }
+	@media (min-width: 768px) { .elementor-478 .jj-eas > .e-con-inner { flex-direction: row-reverse; } }
+	.jj-eas__open { display: inline-block; cursor: zoom-in; border-radius: 12px; transition: transform .2s; }
+	.jj-eas__open:hover, .jj-eas__open:focus-visible { transform: translateY(-4px); }
+	.jj-cert-dialog { width: min(94vw, 1000px); max-height: 94vh; padding: 0; border: 0; border-radius: 16px; overflow: auto; font-family: Raleway, sans-serif; box-shadow: 0 20px 60px rgba(0, 0, 0, .35); }
+	.jj-cert-dialog::backdrop { background: rgba(0, 20, 26, .78); }
+	.jj-cert-dialog__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px 0 22px; }
+	.jj-cert-dialog__title { margin: 0; font-size: 16px; font-weight: 700; color: #004a5e; }
+	.jj-cert-dialog__x { background: none; border: 0; padding: 4px 8px; font-size: 30px; line-height: 1; color: #555; cursor: pointer; border-radius: 8px; }
+	.jj-cert-dialog__x:hover, .jj-cert-dialog__x:focus { background: #eaf8fd; color: #004a5e; }
+	.jj-cert-dialog img { display: block; width: calc(100% - 44px); height: auto; margin: 12px 22px; border: 1px solid #e3eef1; border-radius: 8px; }
+	.jj-cert-dialog__actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; padding: 0 22px 20px; }
+	.jj-cert-dialog .jj-cert-dialog__btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 12px; border: 2px solid #004a5e; background: #fff; color: #004a5e; font: 700 15px/1.2 Raleway, sans-serif; text-decoration: none; cursor: pointer; transition: background-color .3s, color .3s; }
+	.jj-cert-dialog .jj-cert-dialog__btn svg { width: 18px; height: 18px; fill: currentColor; }
+	.jj-cert-dialog .jj-cert-dialog__btn--primary { background: #004a5e; color: #fff; }
+	.jj-cert-dialog .jj-cert-dialog__btn:hover, .jj-cert-dialog .jj-cert-dialog__btn:focus { background: var(--e-global-color-e921e1e); color: #004a5e; border-color: #004a5e; }
+	@media (max-width: 767px) { .jj-cert-dialog__actions { justify-content: stretch; } .jj-cert-dialog .jj-cert-dialog__btn { flex: 1 1 100%; justify-content: center; } }
 	/* Above 1600px Elementor drops the banner's 100px bottom padding and gives the next section a 6.5% top margin;
 	   move that space above the CTA so wide screens match normal ones */
 	@media (min-width: 1601px) {
@@ -661,6 +722,20 @@ import Layout from '../layouts/Layout.astro';
 		.jj-book__meta span { display: block; }
 		.jj-book__sep { display: none !important; }
 		.jj-book__btn { justify-content: center; }
+	}
+	/* Tablet (768–1024px): Elementor stacks the banner as photo, photo, text, with the second photo pushed 170px
+	   off-screen (sideways scroll). Show it like desktop instead: text on top, both photos side by side below. */
+	@media (width > 767px) and (max-width: 1024px) {
+		.elementor-478 .elementor-element-76d5ad52 > .e-con-inner { flex-direction: row; }
+		.elementor-478 .elementor-element.elementor-element-3d8e8856 { order: -1; --width: 100%; --align-items: flex-start; }
+		.elementor-478 .elementor-element.elementor-element-3d8e8856 .elementor-heading-title,
+		.elementor-478 .elementor-element.elementor-element-3d8e8856 .elementor-widget-text-editor { text-align: left; }
+		.elementor-478 .elementor-element.elementor-element-23ff519d,
+		.elementor-478 .elementor-element.elementor-element-13e5958 { --width: calc(50% - 15px); --margin-right: 0px; --margin-left: 0px; }
+		.elementor-478 .elementor-element.elementor-element-23ff519d { order: 1; }
+		.elementor-478 .elementor-element.elementor-element-47f4d55c,
+		.elementor-478 .elementor-element.elementor-element-b744970 { width: 100%; max-width: 100%; }
+		.elementor-478 .elementor-element.elementor-element-47f4d55c img, .elementor-478 .elementor-element.elementor-element-b744970 img { width: 100%; max-width: 340px; height: auto; aspect-ratio: 736 / 1600; object-fit: cover; }
 	}
 </style>
 </Layout>

@@ -646,6 +646,14 @@ import Layout from '../layouts/Layout.astro';
 	.jj-book .jj-book__btn--call:hover, .jj-book .jj-book__btn--call:focus { background: var(--e-global-color-e921e1e); color: var(--e-global-color-secondary); }
 	.jj-book .jj-book__btn--wa { background: #25d366; color: #fff; }
 	.jj-book .jj-book__btn--wa:hover, .jj-book .jj-book__btn--wa:focus { background: #1da851; color: #fff; }
+	/* Above 1600px Elementor drops the banner's 100px bottom padding and gives the next section a 6.5% top margin;
+	   move that space above the CTA so wide screens match normal ones */
+	@media (min-width: 1601px) {
+		.jj-book { margin-top: 100px; }
+		.elementor-478 .jj-book + .elementor-element.elementor-element-7886e5f { --margin-top: 0px; }
+		/* banner photos get equal widths here but have different shapes; crop both to the same one so their bottoms line up */
+		.elementor-478 .elementor-element-47f4d55c img, .elementor-478 .elementor-element-b744970 img { aspect-ratio: 736 / 1600; height: auto; object-fit: cover; }
+	}
 	@media (max-width: 767px) {
 		.jj-book { padding: 40px 20px; margin-top: 40px; text-align: center; }
 		.jj-book__actions { flex-basis: 100%; }

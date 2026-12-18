@@ -1,0 +1,5 @@
+/* ponytail: the site only uses one icon from this 252 KB font (the menu's down arrow), so this loads a 1-glyph subset.
+   Using another ekit icon? Add its codepoint: python -m fontTools.subset fonts/elementskit.woff --unicodes=U+E994,U+XXXX --flavor=woff2 --output-file=fonts/elementskit-used.woff2 */
+@font-face{font-family:elementskit;src:url(../fonts/elementskit-used.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+.ekit-wid-con .icon::before,.elementor-editor-active .icon::before,.elementor-widget .icon::before{font-family:elementskit!important;font-style:normal;font-weight:400;font-variant:normal;text-transform:none;line-height:1;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.ekit-wid-con .icon.icon-down-arrow1::before,.icon.icon-down-arrow1::before{content:"\e994"}

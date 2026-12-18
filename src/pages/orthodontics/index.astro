@@ -1,16 +1,19 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import BookCta from '../../components/BookCta.astro';
+const years = [2020, 2021, 2022, 2023, 2024, 2025];
+const wa = 'https://wa.me/919746350225?text=' + encodeURIComponent('Hi, I would like to book an Invisalign consultation.');
 ---
 <Layout bodyClass="page-template-default page page-id-448 wp-embed-responsive jkit-color-scheme elementor-default elementor-template-full-width elementor-kit-407 elementor-page elementor-page-448">
 <Fragment slot="head">
-<title>Orthodontics - Dental Clinic in Kollam Since 2010</title>
-<meta name="description" content="Orthodontic treatment is a specialized dental service aimed at correcting misaligned teeth and jaws to improve overall oral health and aesthetics. By aligning" />
+<title>Invisalign in Kollam | Gold Provider | Jay Jays Dental Clinic</title>
+<meta name="description" content="The one and only Invisalign Gold provider in Kollam for the 5th consecutive year. Clear, removable Invisalign aligners at Jay Jays Dental Clinic, Kadappakada. More than 100 cases done." />
 <meta name="robots" content="index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large" />
 <link rel="canonical" href="https://jayjaysdental.com/orthodontics/" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:type" content="article" />
-<meta property="og:title" content="Orthodontics - Dental Clinic in Kollam Since 2010" />
-<meta property="og:description" content="Orthodontic treatment is a specialized dental service aimed at correcting misaligned teeth and jaws to improve overall oral health and aesthetics. By aligning" />
+<meta property="og:title" content="Invisalign in Kollam | Gold Provider | Jay Jays Dental Clinic" />
+<meta property="og:description" content="The one and only Invisalign Gold provider in Kollam for the 5th consecutive year. Clear, removable Invisalign aligners at Jay Jays Dental Clinic, Kadappakada. More than 100 cases done." />
 <meta property="og:url" content="https://jayjaysdental.com/orthodontics/" />
 <meta property="og:site_name" content="Dental Clinic in Kollam Since 2010" />
 <meta property="og:updated_time" content="2025-02-07T03:38:58+00:00" />
@@ -23,8 +26,8 @@ import Layout from '../../layouts/Layout.astro';
 <meta property="article:published_time" content="2025-01-04T04:35:34+00:00" />
 <meta property="article:modified_time" content="2025-02-07T03:38:58+00:00" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Orthodontics - Dental Clinic in Kollam Since 2010" />
-<meta name="twitter:description" content="Orthodontic treatment is a specialized dental service aimed at correcting misaligned teeth and jaws to improve overall oral health and aesthetics. By aligning" />
+<meta name="twitter:title" content="Invisalign in Kollam | Gold Provider | Jay Jays Dental Clinic" />
+<meta name="twitter:description" content="The one and only Invisalign Gold provider in Kollam for the 5th consecutive year. Clear, removable Invisalign aligners at Jay Jays Dental Clinic, Kadappakada. More than 100 cases done." />
 <meta name="twitter:image" content="https://jayjaysdental.com/wp-content/uploads/2024/12/service-7.webp" />
 <meta name="twitter:label1" content="Time to read" />
 <meta name="twitter:data1" content="7 minutes" />
@@ -53,11 +56,160 @@ import Layout from '../../layouts/Layout.astro';
 <link rel="stylesheet" id="elementor-gf-local-raleway-css" href="/wp-content/uploads/elementor/google-fonts/css/raleway.css" media="all" />
 <link rel="stylesheet" id="elementor-gf-local-opensans-css" href="/wp-content/uploads/elementor/google-fonts/css/opensans.css" media="all" />
 <link rel="stylesheet" id="elementor-icons-ekiticons-css" href="/wp-content/plugins/elementskit-lite/modules/elementskit-icon-pack/assets/css/ekiticons-used.css" media="all" />
+<style is:inline>
+	/* Invisalign landing sections (Google Ads landing page). Same type, colours and rounded corners as the rest of the site. */
+	.jj-lp { --teal: #004a5e; --ink: #222; --muted: #666b68; --line: #e4e9ea; font-family: Raleway, sans-serif; }
+	.jj-lp__wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+	.jj-lp .jj-lp__eyebrow { margin: 0 0 14px; font-size: 13px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+	.jj-lp h1, .jj-lp h2 { margin: 0 0 20px; font-family: Raleway, sans-serif; font-weight: 600; line-height: 1.12; color: var(--ink); }
+	.jj-lp h1 { font-size: clamp(36px, 4.4vw, 58px); }
+	.jj-lp h2 { font-size: clamp(30px, 3.4vw, 44px); }
+	.jj-lp p { margin: 0 0 16px; font-size: 18px; font-weight: 300; line-height: 1.7; color: var(--muted); }
+
+	.jj-hero { padding: 90px 0 0; }
+	.jj-hero__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+	.jj-hero__img { display: block; width: 100%; height: auto; border-radius: 40px; }
+	.jj-hero__buttons { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0 18px; }
+	.jj-lp .jj-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 15px 32px; border-radius: 10px; text-decoration: none; transition: background-color .3s, color .3s, transform .3s;
+		font-family: var(--e-global-typography-accent-font-family), Raleway, sans-serif; font-size: 18px; font-weight: var(--e-global-typography-accent-font-weight, 600); line-height: 1.2; }
+	.jj-lp .jj-btn:hover, .jj-lp .jj-btn:focus-visible { transform: translateY(-2px); }
+	.jj-btn svg { width: 19px; height: 19px; fill: currentColor; }
+	.jj-lp .jj-btn--main { background: var(--teal); color: #fff; }
+	.jj-lp .jj-btn--main:hover, .jj-lp .jj-btn--main:focus-visible { background: #00394a; color: #fff; }
+	.jj-lp .jj-btn--soft { background: #cbf2fe; color: var(--teal); }
+	.jj-lp .jj-btn--soft:hover, .jj-lp .jj-btn--soft:focus-visible { background: var(--teal); color: #fff; }
+	.jj-lp .jj-hero__phones { margin: 0; font-size: 15px; }
+	.jj-hero__phones a { color: var(--teal); font-weight: 600; text-decoration: none; white-space: nowrap; }
+
+	.jj-stats { list-style: none; margin: 72px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+	.jj-stats li { padding: 30px 28px; }
+	.jj-stats li + li { border-left: 1px solid var(--line); }
+	.jj-stats strong { display: block; margin-bottom: 4px; font-size: clamp(34px, 3.6vw, 46px); font-weight: 600; line-height: 1.1; color: var(--teal); }
+	.jj-stats span { font-size: 16px; color: var(--muted); }
+
+	.jj-proof { margin-top: 100px; padding: 100px 0; background: var(--teal); }
+	.jj-proof__grid { display: grid; grid-template-columns: 5fr 6fr; gap: 72px; align-items: center; }
+	.jj-proof__photo { margin: 0; }
+	.jj-proof__photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; border-radius: 40px; }
+	.jj-proof__photo figcaption { margin-top: 12px; font-size: 14px; color: #a9cfd9; }
+	.jj-lp .jj-proof .jj-lp__eyebrow { color: #a9cfd9; }
+	.jj-lp .jj-proof h2 { color: #fff; }
+	.jj-lp .jj-proof p { color: #d7e9ee; }
+	.jj-badges { list-style: none; margin: 34px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+	.jj-badges img { display: block; width: 100%; height: auto; border-radius: 6px; }
+
+	.jj-why { padding: 100px 0 40px; }
+	.jj-why__grid { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; align-items: start; }
+	.jj-why__list { list-style: none; margin: 0; padding: 0; counter-reset: why; }
+	.jj-why__list li { counter-increment: why; display: grid; grid-template-columns: 56px 1fr; padding: 26px 0; border-top: 1px solid var(--line); }
+	.jj-why__list li:last-child { border-bottom: 1px solid var(--line); }
+	.jj-why__list li::before { content: counter(why, decimal-leading-zero); padding-top: 3px; font-size: 15px; font-weight: 600; color: var(--teal); }
+	.jj-lp .jj-why__list h3 { margin: 0 0 6px; font-family: Raleway, sans-serif; font-size: 21px; font-weight: 600; color: var(--ink); }
+	.jj-lp .jj-why__list p { margin: 0; font-size: 17px; }
+	.jj-why__note a { color: var(--teal); font-weight: 600; }
+
+	/* gentle fade-up as sections scroll in (skipped when JS is off or the visitor prefers less motion) */
+	@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+		.jj-r { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; transition-delay: calc(var(--d, 0) * 90ms); }
+		.jj-r.is-in { opacity: 1; transform: none; }
+	}
+
+	@media (max-width: 1024px) {
+		.jj-hero { padding-top: 56px; }
+		.jj-hero__grid, .jj-proof__grid, .jj-why__grid { grid-template-columns: 1fr; gap: 40px; }
+		.jj-hero__img { max-width: 640px; }
+		.jj-proof__photo { max-width: 460px; }
+		.jj-proof, .jj-why { padding: 72px 0; }
+		.jj-proof { margin-top: 72px; }
+		.jj-why { padding-bottom: 24px; }
+	}
+	@media (max-width: 767px) {
+		.jj-hero { padding-top: 36px; }
+		.jj-lp p { font-size: 17px; }
+		.jj-lp .jj-btn { flex: 1 1 100%; }
+		.jj-stats { margin-top: 48px; }
+		.jj-stats li { padding: 20px 10px; text-align: center; }
+		.jj-stats span { display: block; font-size: 13px; line-height: 1.4; }
+		.jj-proof, .jj-why { padding: 56px 0; }
+		.jj-proof { margin-top: 56px; }
+		.jj-why { padding-bottom: 16px; }
+		.jj-proof__photo img { aspect-ratio: 1 / 1; border-radius: 28px; }
+		.jj-hero__img { border-radius: 28px; }
+		.jj-badges { grid-template-columns: repeat(3, 1fr); }
+		.jj-why__list li { grid-template-columns: 44px 1fr; padding: 22px 0; }
+	}
+	@media (min-width: 1601px) { .jj-lp__wrap { max-width: 1400px; } }
+</style>
 </Fragment>
+<div class="jj-lp">
+<section class="jj-hero" aria-labelledby="jj-hero-title">
+	<div class="jj-lp__wrap">
+		<div class="jj-hero__grid">
+			<div>
+				<p class="jj-lp__eyebrow">Invisalign Gold Provider · Kollam</p>
+				<h1 id="jj-hero-title">The invisible way to straighten teeth</h1>
+				<p>Jay Jays Dental Clinic, Kadappakada is the one and only Invisalign Gold provider in Kollam – for the 5th consecutive year. Clear, removable aligners that straighten your teeth without anyone noticing.</p>
+				<div class="jj-hero__buttons">
+					<a class="jj-btn jj-btn--main" href={wa} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.25-.12-1.47-.72-1.7-.8s-.39-.12-.56.12-.64.8-.78.97-.29.19-.54.06a6.7 6.7 0 0 1-3.3-2.9c-.25-.43.25-.4.71-1.33a.45.45 0 0 0-.02-.42c-.06-.12-.56-1.34-.76-1.84s-.4-.41-.56-.42h-.47a.9.9 0 0 0-.66.31 2.8 2.8 0 0 0-.86 2.07 4.8 4.8 0 0 0 1 2.56 11 11 0 0 0 4.2 3.7c1.56.67 2.17.73 2.95.62a2.5 2.5 0 0 0 1.66-1.17 2 2 0 0 0 .14-1.17c-.06-.1-.23-.16-.48-.29z"/></svg> Book on WhatsApp</a>
+					<a class="jj-btn jj-btn--soft" href="tel:+919746350225"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg> +91 97463 50225</a>
+				</div>
+				<p class="jj-hero__phones">Also call <a href="tel:+919567455516">+91 95674 55516</a> or <a href="tel:+914742767601">0474 2767601</a></p>
+			</div>
+			<img class="jj-hero__img" src="/wp-content/uploads/2025/01/Clear-Aligners.webp" srcset="/wp-content/uploads/2025/01/Clear-Aligners-768x499.webp 768w, /wp-content/uploads/2025/01/Clear-Aligners.webp 800w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1024px) 640px, 568px" width="800" height="520" fetchpriority="high" alt="Patient holding a clear Invisalign aligner" />
+		</div>
+		<ul class="jj-stats">
+			<li class="jj-r"><strong>5th</strong><span>consecutive year as Gold provider</span></li>
+			<li class="jj-r" style="--d:1"><strong>100+</strong><span>Invisalign cases done</span></li>
+			<li class="jj-r" style="--d:2"><strong>2020</strong><span>Invisalign provider since</span></li>
+		</ul>
+	</div>
+</section>
+<section class="jj-proof" aria-labelledby="jj-proof-title">
+	<div class="jj-lp__wrap jj-proof__grid">
+		<figure class="jj-proof__photo jj-r">
+			<img src="/wp-content/uploads/2025/03/HomeImage4-471x1024.webp" width="471" height="1024" loading="lazy" decoding="async" alt="Jay Jays Dental Clinic receiving the Invisalign Gold Provider award at the Align India Forum 2024" />
+			<figcaption>Align India Forum 2024, Goa</figcaption>
+		</figure>
+		<div class="jj-r" style="--d:1">
+			<p class="jj-lp__eyebrow">Gold Invisalign Provider</p>
+			<h2 id="jj-proof-title">The one and only Invisalign Gold provider in Kollam</h2>
+			<p>We have been an Invisalign provider since 2020 and have completed more than 100 Invisalign cases. Every treatment is planned and followed up at our clinic in Kadappakada.</p>
+			<ul class="jj-badges">
+				{years.map((y, i) => <li class="jj-r" style={`--d:${i + 2}`}><img src={`/wp-content/uploads/2026/12/invisalign/invisalign-gold-provider-${y}.webp`} width="199" height="281" loading="lazy" decoding="async" alt={`Gold Invisalign Provider ${y}`} /></li>)}
+			</ul>
+		</div>
+	</div>
+</section>
+<section class="jj-why" aria-labelledby="jj-why-title">
+	<div class="jj-lp__wrap jj-why__grid">
+		<div class="jj-r">
+			<p class="jj-lp__eyebrow">Why Invisalign</p>
+			<h2 id="jj-why-title">Straighten your teeth, keep your everyday life</h2>
+			<p class="jj-why__note">Prefer braces? We also offer traditional braces for children and adults – <a href="#braces">read more below</a>.</p>
+		</div>
+		<ol class="jj-why__list">
+			<li class="jj-r"><div><h3>Nearly invisible</h3><p>Clear aligners are hard to notice, so you can smile, talk and work with confidence during treatment.</p></div></li>
+			<li class="jj-r" style="--d:1"><div><h3>Removable</h3><p>Take them out to eat, brush and floss. No food restrictions like with fixed braces.</p></div></li>
+			<li class="jj-r" style="--d:2"><div><h3>Comfortable</h3><p>Smooth, custom-made aligners with no metal brackets or wires.</p></div></li>
+			<li class="jj-r" style="--d:3"><div><h3>Planned digitally</h3><p>Your treatment is planned on a 3D digital model, so you can see the expected result before you start.</p></div></li>
+		</ol>
+	</div>
+</section>
+<script is:inline>
+	(function () {
+		var els = document.querySelectorAll('.jj-r');
+		if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('is-in'); }); return; }
+		var io = new IntersectionObserver(function (entries) {
+			entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+		}, { rootMargin: '0px 0px -8% 0px' });
+		els.forEach(function (e) { io.observe(e); });
+	})();
+</script>
+</div>
 <div data-elementor-type="wp-page" data-elementor-id="448" class="elementor elementor-448">
 				<div class="elementor-element elementor-element-767cb87 e-flex e-con-boxed e-con e-parent" data-id="767cb87" data-element_type="container" data-e-type="container">
 					<div class="e-con-inner">
-		<div class="elementor-element elementor-element-43be1726 e-con-full elementor-hidden-tablet elementor-hidden-mobile e-flex e-con e-child" data-id="43be1726" data-element_type="container" data-e-type="container">
+		<div class="elementor-element elementor-element-43be1726 jj-side e-con-full elementor-hidden-tablet elementor-hidden-mobile e-flex e-con e-child" data-id="43be1726" data-element_type="container" data-e-type="container">
 		<div class="elementor-element elementor-element-6bc7d958 e-flex e-con-boxed e-con e-child" data-id="6bc7d958" data-element_type="container" data-e-type="container">
 					<div class="e-con-inner">
 				<div class="elementor-element elementor-element-71ab61fd elementor-widget elementor-widget-heading" data-id="71ab61fd" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
@@ -142,7 +294,7 @@ import Layout from '../../layouts/Layout.astro';
 				<div class="elementor-element elementor-element-1eba4b7 elementor-widget elementor-widget-button" data-id="1eba4b7" data-element_type="widget" data-e-type="widget" data-widget_type="button.default">
 				<div class="elementor-widget-container">
 									<div class="elementor-button-wrapper">
-					<a class="elementor-button elementor-button-link elementor-size-sm" href="https://wa.me/919746350225?text=Hi%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">
+					<a class="elementor-button elementor-button-link elementor-size-sm" href="https://wa.me/919746350225?text=Hi%2C%20I%20would%20like%20to%20book%20an%20Invisalign%20consultation." target="_blank" rel="noopener">
 						<span class="elementor-button-content-wrapper">
 									<span class="elementor-button-text">Schedule Appointment</span>
 					</span>
@@ -169,7 +321,7 @@ import Layout from '../../layouts/Layout.astro';
 				</div>
 				<div class="elementor-element elementor-element-1b779eee elementor-widget elementor-widget-heading" data-id="1b779eee" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
 				<div class="elementor-widget-container">
-					<h4 class="elementor-heading-title elementor-size-default">Braces: The Foundation of Orthodontic Care</h4>				</div>
+					<h4 id="braces" class="elementor-heading-title elementor-size-default">Braces: The Foundation of Orthodontic Care</h4>				</div>
 				</div>
 				<div class="elementor-element elementor-element-f75d257 elementor-widget elementor-widget-text-editor" data-id="f75d257" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
 				<div class="elementor-widget-container">
@@ -458,4 +610,5 @@ import Layout from '../../layouts/Layout.astro';
 					</div>
 				</div>
 				</div>
+<BookCta title="Book your Appointments Today!" text="Call or WhatsApp us to book your Invisalign consultation." mobile2 message="Hi, I would like to book an Invisalign consultation." />
 </Layout>

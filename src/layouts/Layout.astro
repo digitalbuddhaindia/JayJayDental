@@ -45,6 +45,19 @@ const { bodyClass = '' } = Astro.props;
 /* Skip layout/paint of sections far below the screen until the visitor scrolls near them (less work before the first paint on phones).
    "auto" in contain-intrinsic-size remembers each section's real height once it has been shown. */
 [data-elementor-type="wp-page"] > .e-con.e-parent:nth-child(n+4), .ekit-template-content-footer { content-visibility: auto; contain-intrinsic-size: auto 700px; }
+/* Service pages: the "Our Services" + "Schedule Appointment" sidebar stays in view while reading (desktop only, it is hidden or
+   stacked below 1025px). !important: the Elementor stylesheet loads later and resets these. */
+@media (min-width: 1025px) {
+	/* 780px = tallest sidebar (758px) + gap; on shorter screens the top goes negative so the button stays on screen */
+	.jj-side.e-con { position: sticky !important; top: min(40px, calc(100vh - 780px)); align-self: flex-start !important; }
+}
+/* Typical laptops (browser window under ~800px tall): tighten the sidebar's spacing so all of it fits (688px → about 510px) */
+@media (min-width: 1025px) and (max-height: 800px) {
+	.jj-side.e-con { --gap: 16px 16px !important; --row-gap: 16px !important; top: min(20px, calc(100vh - 530px)); }
+	.jj-side > .e-con { --padding-top: 22px !important; --padding-bottom: 22px !important; }
+	.jj-side .elementor-icon-list-item:not(:last-child) { padding-bottom: 4px !important; }
+	.jj-side .elementor-icon-list-item:not(:first-child) { margin-top: 4px !important; }
+}
 </style>
 <style is:inline>img:is([sizes="auto" i], [sizes^="auto," i]) { contain-intrinsic-size: 3000px 1500px }</style>
 <style id="global-styles-inline-css" is:inline>

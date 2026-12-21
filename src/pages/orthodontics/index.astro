@@ -84,9 +84,10 @@ const wa = 'https://wa.me/919746350225?text=' + encodeURIComponent('Hi, I would 
 
 	.jj-proof { margin-top: 100px; padding: 100px 0; background: var(--teal); }
 	.jj-proof__grid { display: grid; grid-template-columns: 5fr 6fr; gap: 72px; align-items: center; }
-	.jj-proof__photo { margin: 0; }
-	.jj-proof__photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; border-radius: 40px; }
-	.jj-proof__photo figcaption { margin-top: 12px; font-size: 14px; color: #a9cfd9; }
+	.jj-proof__video { margin: 0; max-width: 380px; }
+	.jj-proof__video video { display: block; width: 100%; height: auto; aspect-ratio: 478 / 850; object-fit: cover; border-radius: 28px; background: #003a4a; }
+	.jj-proof__video video:not([controls]) { cursor: pointer; }
+	.jj-proof__video figcaption { margin-top: 12px; font-size: 14px; line-height: 1.4; color: #a9cfd9; }
 	.jj-lp .jj-proof .jj-lp__eyebrow { color: #a9cfd9; }
 	.jj-lp .jj-proof h2 { color: #fff; }
 	.jj-lp .jj-proof p { color: #d7e9ee; }
@@ -113,7 +114,7 @@ const wa = 'https://wa.me/919746350225?text=' + encodeURIComponent('Hi, I would 
 		.jj-hero { padding-top: 56px; }
 		.jj-hero__grid, .jj-proof__grid, .jj-why__grid { grid-template-columns: 1fr; gap: 40px; }
 		.jj-hero__img { max-width: 640px; }
-		.jj-proof__photo { max-width: 460px; }
+		.jj-proof__video { margin: 0 auto; }
 		.jj-proof, .jj-why { padding: 72px 0; }
 		.jj-proof { margin-top: 72px; }
 		.jj-why { padding-bottom: 24px; }
@@ -128,7 +129,8 @@ const wa = 'https://wa.me/919746350225?text=' + encodeURIComponent('Hi, I would 
 		.jj-proof, .jj-why { padding: 56px 0; }
 		.jj-proof { margin-top: 56px; }
 		.jj-why { padding-bottom: 16px; }
-		.jj-proof__photo img { aspect-ratio: 1 / 1; border-radius: 28px; }
+		.jj-proof__video { max-width: 320px; }
+		.jj-proof__video video { border-radius: 20px; }
 		.jj-hero__img { border-radius: 28px; }
 		.jj-badges { grid-template-columns: repeat(3, 1fr); }
 		.jj-why__list li { grid-template-columns: 44px 1fr; padding: 22px 0; }
@@ -161,9 +163,11 @@ const wa = 'https://wa.me/919746350225?text=' + encodeURIComponent('Hi, I would 
 </section>
 <section class="jj-proof" aria-labelledby="jj-proof-title">
 	<div class="jj-lp__wrap jj-proof__grid">
-		<figure class="jj-proof__photo jj-r">
-			<img src="/wp-content/uploads/2025/03/HomeImage4-471x1024.webp" width="471" height="1024" loading="lazy" decoding="async" alt="Jay Jays Dental Clinic receiving the Invisalign Gold Provider award at the Align India Forum 2024" />
-			<figcaption>Align India Forum 2024, Goa</figcaption>
+		<figure class="jj-proof__video jj-r">
+			<video muted loop playsinline preload="none" width="478" height="850" poster="/wp-content/uploads/2026/12/invisalign/invisalign-gold-provider-kollam-poster.webp" aria-label="Video: Jay Jays Dental Clinic receiving Invisalign Gold Provider awards at the Align India Forum">
+				<source src="/wp-content/uploads/2026/12/invisalign/invisalign-gold-provider-kollam.mp4" type="video/mp4" />
+			</video>
+			<figcaption>Invisalign Gold Provider awards at the Align India Forum</figcaption>
 		</figure>
 		<div class="jj-r" style="--d:1">
 			<p class="jj-lp__eyebrow">Gold Invisalign Provider</p>
@@ -198,6 +202,14 @@ const wa = 'https://wa.me/919746350225?text=' + encodeURIComponent('Hi, I would 
 			entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
 		}, { rootMargin: '0px 0px -8% 0px' });
 		els.forEach(function (e) { io.observe(e); });
+	})();
+	// Award video: silent loop while on screen (downloads only then); tap pauses/resumes. Reduced motion: normal controls, no autoplay.
+	(function () {
+		var v = document.querySelector(".jj-proof__video video"); if (!v) return;
+		if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) { v.controls = true; return; }
+		var held = false;
+		v.addEventListener("click", function () { held = !v.paused; if (v.paused) v.play(); else v.pause(); });
+		new IntersectionObserver(function (en) { if (en[0].isIntersecting) { if (!held) v.play().catch(function () {}); } else v.pause(); }, { threshold: 0.25 }).observe(v);
 	})();
 </script>
 </div>
@@ -316,7 +328,7 @@ const wa = 'https://wa.me/919746350225?text=' + encodeURIComponent('Hi, I would 
 				</div>
 				<div class="elementor-element elementor-element-1b779eee elementor-widget elementor-widget-heading" data-id="1b779eee" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
 				<div class="elementor-widget-container">
-					<h4 id="braces" class="elementor-heading-title elementor-size-default">Braces: The Foundation of Orthodontic Care</h4>				</div>
+					<h3 id="braces" class="elementor-heading-title elementor-size-default">Braces: The Foundation of Orthodontic Care</h3>				</div>
 				</div>
 				<div class="elementor-element elementor-element-f75d257 elementor-widget elementor-widget-text-editor" data-id="f75d257" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
 				<div class="elementor-widget-container">

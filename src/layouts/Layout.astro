@@ -45,6 +45,9 @@ const { bodyClass = '' } = Astro.props;
 /* Skip layout/paint of sections far below the screen until the visitor scrolls near them (less work before the first paint on phones).
    "auto" in contain-intrinsic-size remembers each section's real height once it has been shown. */
 [data-elementor-type="wp-page"] > .e-con.e-parent:nth-child(n+4), .ekit-template-content-footer { content-visibility: auto; contain-intrinsic-size: auto 700px; }
+/* a11y contrast: light grey (#a5aea8) fails on white; same hue, darker. On teal use a lighter grey. */
+.elementor-widget.term .elementor-heading-title, .elementor-widget.elementor-element-59951c31 .elementor-heading-title, .elementor-widget.elementor-element-14a32254 .elementor-heading-title { color: #687069 !important; }
+.elementor-widget.elementor-element-15bce2e9 .elementor-heading-title { color: #c0c7c3 !important; }
 /* Service pages: the "Our Services" + "Schedule Appointment" sidebar stays in view while reading (desktop only, it is hidden or
    stacked below 1025px). !important: the Elementor stylesheet loads later and resets these. */
 @media (min-width: 1025px) {
@@ -93,7 +96,7 @@ const { bodyClass = '' } = Astro.props;
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KT56GGMB" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <a class="skip-link screen-reader-text" href="#content">Skip to content</a>
 <Header />
-<slot />
+<main id="content"><slot /></main>
 <Footer />
 <WhatsApp />
 <Scripts />

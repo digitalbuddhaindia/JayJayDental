@@ -27,7 +27,7 @@ const linkRe = /<link rel="stylesheet"[^>]*href="(\/[^"?]+\.css)[^"]*"[^>]*>\n?/
 // url(...) in a stylesheet is relative to that file; make it absolute so the bundle can live anywhere
 const absUrls = (css, file) => css.replace(/url\(\s*(['"]?)(?!data:|https?:|\/|#)([^'")]+)\1\s*\)/g, (m, q, u) => `url(${q}${path.posix.join(path.posix.dirname(file), u)}${q})`);
 
-const pages = fs.readdirSync(dist, { recursive: true }).filter((f) => f.endsWith('index.html'));
+const pages = fs.readdirSync(dist, { recursive: true }).filter((f) => /(^|[\\/])(index|404)\.html$/.test(f));
 const bundles = new Set();
 for (const f of pages) {
 	const file = path.join(dist, f);

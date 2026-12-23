@@ -1,0 +1,53 @@
+---
+// Everything Google / WhatsApp / Facebook read from a page's <head>. One place, so name, address and phone can't drift apart between pages.
+// Name, address, phone and hours match the clinic's Google Business Profile (checked 23 Dec 2026); change them in both places.
+// path: "/contact/" · image: file name in /wp-content/uploads/share/ (1200x630 jpg) · crumb: short page name · service: true on treatment pages
+const { title, description, path, image, imageAlt, crumb, service = false, noindex = false } = Astro.props;
+const site = 'https://jayjaysdental.com';
+const url = site + path;
+const img = `${site}/wp-content/uploads/share/${image}`;
+const clinic = { '@id': `${site}/#clinic` };
+const graph = [
+	{
+		'@type': 'Dentist', ...clinic,
+		name: "Jay Jay's Dental Clinic",
+		url: `${site}/`,
+		logo: `${site}/wp-content/uploads/2026/12/brand/jayjays-logo-square-1200x1200.png`,
+		image: `${site}/wp-content/uploads/share/clinic.jpg`,
+		telephone: '+919746350225',
+		address: { '@type': 'PostalAddress', streetAddress: 'Akash, Near Sports Club, Kadapakkada', addressLocality: 'Kollam', addressRegion: 'Kerala', postalCode: '691008', addressCountry: 'IN' },
+		areaServed: 'Kollam',
+		hasMap: 'https://www.google.com/maps?cid=5241064949008466724', // the clinic's Google Business Profile
+		geo: { '@type': 'GeoCoordinates', latitude: 8.8928224, longitude: 76.6019182 },
+		// same timings as shown on the Contact page
+		openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '18:30' },
+		sameAs: ['https://www.facebook.com/jayjayskollam', 'https://www.instagram.com/jayjaysdentalclinic/'],
+	},
+	{ '@type': 'WebSite', '@id': `${site}/#website`, url: `${site}/`, name: "Jay Jay's Dental Clinic", publisher: clinic },
+	{ '@type': 'WebPage', '@id': `${url}#webpage`, url, name: title, description, isPartOf: { '@id': `${site}/#website` }, about: clinic, primaryImageOfPage: img },
+	crumb && {
+		'@type': 'BreadcrumbList',
+		itemListElement: [['Home', `${site}/`], service && ['Services', `${site}/services/`], [crumb, url]].filter(Boolean).map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
+	},
+	service && { '@type': 'Service', name: crumb, url, description, provider: clinic, areaServed: 'Kollam' },
+].filter(Boolean);
+---
+<title>{title}</title>
+<meta name="description" content={description} />
+{noindex ? <meta name="robots" content="noindex" /> : <>
+<meta name="robots" content="index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large" />
+<link rel="canonical" href={url} />
+<meta property="og:locale" content="en_IN" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Jay Jay's Dental Clinic" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={url} />
+<meta property="og:image" content={img} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:alt" content={imageAlt} />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json" is:inline set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })} />
+</>}

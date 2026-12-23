@@ -1,0 +1,25 @@
+---
+// Heading, short intro and a grid of { title, href, text }. Used on Services and Our Doctors.
+const { title, intro, items } = Astro.props;
+---
+<style is:inline>
+	.jj-info { padding: 56px 20px 72px; font-family: Raleway, sans-serif; }
+	.jj-info__inner { max-width: 1200px; margin: 0 auto; }
+	.jj-info h2 { margin: 0 0 10px; font-size: clamp(28px, 4vw, 40px); font-weight: 700; line-height: 1.2; color: #222; }
+	.jj-info__intro { max-width: 760px; margin: 0 0 32px; font-size: 18px; line-height: 1.6; color: #666b68; }
+	.jj-info__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 28px 48px; }
+	.jj-info__item { border-top: 1px solid #cfe3e9; padding-top: 18px; }
+	.jj-info h3 { margin: 0 0 6px; font-size: 20px; font-weight: 700; line-height: 1.3; }
+	.jj-info h3 a { color: #004a5e; text-decoration: none; }
+	.jj-info h3 a:hover, .jj-info h3 a:focus { text-decoration: underline; }
+	.jj-info__item p { margin: 0; font-size: 16px; line-height: 1.6; color: #666b68; }
+</style>
+<section class="jj-info" aria-labelledby="jj-info-title">
+	<div class="jj-info__inner">
+		<h2 id="jj-info-title">{title}</h2>
+		<p class="jj-info__intro">{intro}</p>
+		<div class="jj-info__grid">
+			{items.map((i) => <div class="jj-info__item"><h3><a href={i.href}>{i.title}</a></h3><p>{i.text}</p></div>)}
+		</div>
+	</div>
+</section>
